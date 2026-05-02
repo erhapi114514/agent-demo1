@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mimo Agent Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">AGENT-BUILT OUTCOME</span>
+          <h1>Mimo Agent Demo</h1>
+          <p class="hero-text">
+            把一句模糊想法，压缩成一份可以展示、可以申请、可以继续推进的 Agent 成果。
+          </p>
+          <div class="hero-points">
+            <span>多 Agent 编排</span>
+            <span>离线可演示</span>
+            <span>支持真实模型</span>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-topline">申请场景建议</div>
+          <div class="panel-title">优先展示“过程证据 + 最终产物”</div>
+          <p>
+            单次对话截图不够强。这个 Demo 会同时给出 Agent 链路、输出结果和可复用价值。
+          </p>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="control-card">
+          <div class="section-title">项目输入</div>
+
+          <label>
+            <span>项目名</span>
+            <input id="productName" value="Mimo Agent Demo" />
+          </label>
+
+          <label>
+            <span>项目想法</span>
+            <textarea id="brief" rows="5">做一个能把产品想法自动变成 PRD、任务拆解和评审意见的 Agent 工作台，用来证明我是用 AI 驱动构建具体成果。</textarea>
+          </label>
+
+          <label>
+            <span>目标用户</span>
+            <input id="targetUser" value="需要快速产出 AI 成果证明的开发者或产品经理" />
+          </label>
+
+          <label>
+            <span>约束条件</span>
+            <input id="constraints" value="1 周内做出演示版，优先保证演示稳定性和说服力" />
+          </label>
+
+          <div class="mode-row">
+            <button class="mode-chip active" data-mode="mock">离线 Mock</button>
+            <button class="mode-chip" data-mode="live">真实模型</button>
+          </div>
+
+          <div id="liveFields" class="live-fields hidden">
+            <label>
+              <span>Base URL</span>
+              <input id="baseUrl" placeholder="https://api.openai.com/v1" />
+            </label>
+            <label>
+              <span>Model</span>
+              <input id="model" placeholder="gpt-4.1-mini" />
+            </label>
+            <label>
+              <span>API Key</span>
+              <input id="apiKey" type="password" placeholder="sk-..." />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="runButton" class="primary-btn">运行 Agent 工作流</button>
+          </div>
+          <div id="status" class="status-line">等待运行</div>
+        </section>
+
+        <section class="result-card">
+          <div class="section-title">结果展示</div>
+          <div id="emptyState" class="empty-state">
+            运行后会展示最终成果、Agent 输出和申请角度建议。
+          </div>
+          <div id="result" class="result hidden"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="artifactTemplate">
+      <div class="artifact-grid">
+        <div class="artifact-hero">
+          <div class="artifact-kicker">最终产物</div>
+          <h2 data-field="headline"></h2>
+          <p data-field="elevator_pitch"></p>
+        </div>
+
+        <div class="metric-bar">
+          <div class="metric">
+            <span class="metric-label">模式</span>
+            <strong data-field="mode"></strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">模型</span>
+            <strong data-field="model"></strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">总耗时</span>
+            <strong data-field="total_ms"></strong>
+          </div>
+        </div>
+
+        <div class="list-block">
+          <h3>MVP 功能</h3>
+          <ul data-list="mvp_features"></ul>
+        </div>
+
+        <div class="list-block">
+          <h3>可交付产物</h3>
+          <ul data-list="deliverables"></ul>
+        </div>
+
+        <div class="list-block">
+          <h3>申请角度</h3>
+          <ul data-list="application_angle"></ul>
+        </div>
+
+        <div class="list-block">
+          <h3>演示话术</h3>
+          <ul data-list="suggested_demo_script"></ul>
+        </div>
+
+        <div class="agent-lane" data-field="agents"></div>
+      </div>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
